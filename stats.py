@@ -1,11 +1,20 @@
-# модуль статистики, пока только заготовки (сделаю в отдельной ветке)
+# модуль статистики: общая сумма и сумма по категориям
 
 
 def total_sum(expenses):
-    # общая сумма всех расходов
-    raise NotImplementedError
+    # складываем суммы всех расходов, если список пустой то будет 0
+    total = 0.0
+    for e in expenses:
+        total += e["amount"]
+    return total
 
 
 def sum_by_category(expenses):
     # словарь {категория: сумма}
-    raise NotImplementedError
+    result = {}
+    for e in expenses:
+        category = e["category"]
+        if category not in result:
+            result[category] = 0.0
+        result[category] += e["amount"]
+    return result
